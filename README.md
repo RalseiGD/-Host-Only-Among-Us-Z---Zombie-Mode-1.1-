@@ -1,4 +1,4 @@
-Among Us Z (v1.1.0)
+Among Us Z (v1.1.1)
 
 • 100% Host-Only: Only the host needs the mod installed. Vanilla players can join and play without downloading anything.
 
