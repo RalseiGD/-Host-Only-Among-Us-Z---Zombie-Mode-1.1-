@@ -1,4 +1,5 @@
 Among Us Z (v1.1.0)
+
 • 100% Host-Only: Only the host needs the mod installed. Vanilla players can join and play without downloading anything.
 
 • Custom Shaders & Atmosphere: Dynamic bloom, fog, lens raindrops, camera blur, VHS body-cam overlay, and directional zombie hearing.
