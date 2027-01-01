@@ -99,13 +99,13 @@ namespace ZombieInfectionMod
                     Color color;
                     if (on)
                     {
-                        color = new Color(0.34f, 0.17f, 0.16f);
+                        color = new Color(0.27f, 0.2f, 0.19f);
                         // La textura empieza por abajo
                         float tick = Mathf.Min(Line(at, new Vector2(9f, 19f), new Vector2(15f, 12f)),
                             Line(at, new Vector2(15f, 12f), new Vector2(27f, 25f)));
-                        color = Color.Lerp(color, new Color(0.76f, 0.76f, 0.7f), Mathf.Clamp01(3f - tick));
+                        color = Color.Lerp(color, new Color(0.72f, 0.72f, 0.69f), Mathf.Clamp01(3f - tick));
                     }
-                    else color = edge < 3f ? new Color(0.4f, 0.43f, 0.37f) : new Color(0.08f, 0.09f, 0.08f);
+                    else color = edge < 3f ? new Color(0.39f, 0.4f, 0.38f) : new Color(0.08f, 0.085f, 0.08f);
                     color.a = Mathf.Clamp01(edge / 2f);
                     texture.SetPixel(x, y, color);
                 }

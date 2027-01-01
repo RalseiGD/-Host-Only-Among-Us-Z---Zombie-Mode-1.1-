@@ -583,10 +583,17 @@ namespace ZombieInfectionMod
                 : L.T("Eres policía: evita a los zombies y cumple el objetivo.");
 
             var box = new Rect(Screen.width / 2f - 210, 60, 420, 112);
+            // Mismo estilo que el menú, con fondo más opaco para leer sobre la nieve
+            var oldBackground = GUI.backgroundColor;
+            Theme.Apply();
+            GUI.backgroundColor = new Color(0.47f, 0.48f, 0.46f);
+            GUI.Box(box, "");
             GUI.Box(box, L.T("AYUDA (F1 para cerrar)"));
             GUI.Label(new Rect(box.x + 12, box.y + 30, 396, 40), state);
             GUI.Label(new Rect(box.x + 12, box.y + 72, 396, 36),
                 L.T("Verde: zombie. Gris: Capitán. Blanco: Científico."));
+            Theme.Restore();
+            GUI.backgroundColor = oldBackground;
         }
     }
 

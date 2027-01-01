@@ -11,7 +11,7 @@ namespace ZombieInfectionMod
 
         private const float Threshold = 0.4f;    // brillo a partir del cual algo resplandece; más bajo = más cosas
         private const float Cap = 0.18f;          // tope de luz por zona: evita que la nieve acapare el efecto
-        private const float Intensity = 0.72f;    // fuerza del halo, de 0 a 1
+        private const float Intensity = 0.85f;    // fuerza del halo, de 0 a 1
         private const float Mix = 0.5f;          // no tocar: va ligado a la compensación de más abajo
 
         // Estilos: 0 clásico, 1 noche. Cada uno: color del halo,

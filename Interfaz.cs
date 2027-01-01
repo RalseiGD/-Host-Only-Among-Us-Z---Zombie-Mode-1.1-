@@ -687,17 +687,41 @@ namespace ZombieInfectionMod
         }
     }
 
-    // Presentación de la ronda zombie: "Superviviente" en lugar de "Tripulante". El juego reescribe
-    // estos textos durante la animación, así que se reponen en cada cuadro
+    [HarmonyPatch(typeof(IntroCutscene), nameof(IntroCutscene.BeginCrewmate))]
+    internal static class SoloIntroPatch
+    {
+        static void Postfix(IntroCutscene __instance) => SurvivorIntro.CollectOthers(__instance);
+    }
+
+    // Presentación de la ronda zombie: equipo "Superviviente" y rol "Policía" (también para ingenieros),
+    // solo tu personaje y colores apagados. El juego reescribe textos y colores durante la animación,
+    // así que se reponen en cada cuadro
     internal static class SurvivorIntro
     {
         private static IntroCutscene intro;
         private static bool zombie;
+        private static readonly List<PoolablePlayer> others = new();   // los demás personajes de la presentación
+
+        // Colores de la revelación: cámbialos aquí
+        private static readonly Color TeamColor = new(0.52f, 0.57f, 0.62f);   // "Superviviente"
+        private static readonly Color RoleColor = new(0.37f, 0.48f, 0.61f);   // "Policía"
+        private static readonly Color BarColor = new(0.11f, 0.15f, 0.21f);    // franja de fondo
 
         public static void Watch(IntroCutscene cutscene)
         {
             intro = cutscene;
             zombie = false;
+            others.Clear();
+        }
+
+        // Se anotan cuando el juego termina de crearlos; se ocultan al confirmar que es una ronda zombie
+        public static void CollectOthers(IntroCutscene cutscene)
+        {
+            others.Clear();
+            var mine = cutscene.ourCrewmate;
+            if (mine == null) return;
+            foreach (var player in cutscene.GetComponentsInChildren<PoolablePlayer>(true))
+                if (player != mine) others.Add(player);
         }
 
         public static void Tick()
@@ -708,10 +732,33 @@ namespace ZombieInfectionMod
             zombie = zombie || (Session.IsHost ? Settings.Enabled : HostMarked());
             if (!zombie) return;
 
-            string name = L.T("Superviviente");
-            if (intro.TeamTitle != null) intro.TeamTitle.text = name;
-            if (intro.RoleText != null) intro.RoleText.text = name;
+            if (intro.TeamTitle != null) intro.TeamTitle.text = L.T("Superviviente");
+            if (intro.RoleText != null) intro.RoleText.text = L.T("Policía");
             if (intro.ImpostorText != null) intro.ImpostorText.text = "";
+
+            foreach (var player in others)
+                if (player != null) player.gameObject.SetActive(false);
+            Recolor();
+        }
+
+        // Solo cambia el tono: se respeta la transparencia para no romper los fundidos del juego
+        private static void Recolor()
+        {
+            if (intro.TeamTitle != null) intro.TeamTitle.color = Keep(TeamColor, intro.TeamTitle.color.a);
+            if (intro.RoleText != null) intro.RoleText.color = Keep(RoleColor, intro.RoleText.color.a);
+            if (intro.YouAreText != null) intro.YouAreText.color = Keep(RoleColor, intro.YouAreText.color.a);
+            if (intro.RoleBlurbText != null) intro.RoleBlurbText.color = Keep(RoleColor, intro.RoleBlurbText.color.a);
+            if (intro.BackgroundBar != null)
+            {
+                var bar = intro.BackgroundBar.material;
+                bar.SetColor("_Color", Keep(BarColor, bar.GetColor("_Color").a));
+            }
+        }
+
+        private static Color Keep(Color color, float alpha)
+        {
+            color.a = alpha;
+            return color;
         }
 
         private static bool HostMarked()

@@ -1799,7 +1799,7 @@ namespace ZombieInfectionMod
 
                 Vector2 position = ghost.GetTruePosition();
                 var target = survivors.Find(p => !p.inVent && !incubation.ContainsKey(p.PlayerId) && !carriers.ContainsKey(p.PlayerId) &&
-                    !IsProtected(ghost, p) && Vector2.Distance(position, p.GetTruePosition()) <= Settings.GhostRange);
+                    !(immuneTime > 0f && p.PlayerId == immune) && !IsProtected(ghost, p) && Vector2.Distance(position, p.GetTruePosition()) <= Settings.GhostRange);
                 if (target == null)
                 {
                     curseProgress.Remove(id);
@@ -1864,8 +1864,7 @@ namespace ZombieInfectionMod
             var me = PlayerControl.LocalPlayer;
             if (hostRecheck > 0f || me == null || IsZombie(me) || knives.Contains(me.PlayerId) ||
                 (cureMode && me.PlayerId == carrier)) return;
-            string skin = Plugin.PoliceSkin.Value;
-            SendSkin(me, skin);
+            SendSkin(me, OrNone(Plugin.PoliceSkin.Value, "skin_None"));
             RemoveHat(me);
         }
 
@@ -2447,9 +2446,9 @@ namespace ZombieInfectionMod
         private const float W = 556f;
         private static string notice = "";
         private static float noticeUntil;
-        private static readonly Color Panel = new(0.48f, 0.51f, 0.45f);    // gris verdoso
-        private static readonly Color Accent = new(0.78f, 0.47f, 0.43f);  // rojo apagado
-        private static readonly Color Muted = new(0.64f, 0.65f, 0.6f);     // gris hueso
+        private static readonly Color Panel = new(0.47f, 0.48f, 0.46f);    // gris ceniza
+        private static readonly Color Accent = new(0.66f, 0.51f, 0.48f);  // rojo ceniciento
+        private static readonly Color Muted = new(0.62f, 0.63f, 0.61f);    // gris claro
 
         private static void Notify(string text)
         {
@@ -2478,8 +2477,9 @@ namespace ZombieInfectionMod
 
         public static void Draw()
         {
-            GUI.Label(new Rect(10, Screen.height - 25, 500, 22),
-                L.T("Zombie Infection v1.1 (mod no oficial, no afiliado a Innersloth)"));
+            string credit = L.T("Creado por {0}", "RalseiGD");
+            GUI.Label(new Rect(10, Screen.height - 25, 800, 22),
+                L.T("Zombie Infection v1.1 (mod no oficial, no afiliado a Innersloth)") + " · " + credit);
             if (!Visible) return;
             Theme.Apply();
 
@@ -2494,6 +2494,9 @@ namespace ZombieInfectionMod
             var body = new Rect(win.x, win.y + Banner, win.width, win.height - Banner);
             for (int i = 1; i < layers; i++) GUI.Box(body, "");
             GUI.Box(body, L.T("MODO ZOMBIE  (F8 / Insert para cerrar)"));
+            GUI.contentColor = Muted;
+            GUI.Label(new Rect(win.x + 12, body.y + 2, 160, 20), credit);
+            GUI.contentColor = Color.white;
             if (GUI.Button(new Rect(win.x + win.width - 92, body.y + 2, 88, 20), L.Name)) L.Next();
             x = win.x + 12;
             y = body.y + 26;

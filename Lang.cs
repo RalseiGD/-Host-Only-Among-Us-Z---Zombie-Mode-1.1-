@@ -110,6 +110,7 @@ namespace ZombieInfectionMod
         private static readonly Dictionary<string, string[]> Table = new()
         {
             ["Superviviente"] = new[] { "Survivor", "Sobrevivente", "Survivant", "Sopravvissuto" },
+            ["Policía"] = new[] { "Police", "Policial", "Policier", "Poliziotto" },
             ["¡Pide el rescate en Comunicaciones!"] = new[] { "Call for rescue at Comms!", "Peça resgate nas Comunicações!", "Demandez les secours aux Communications !", "Chiedi soccorso alle Comunicazioni!" },
             ["¡Rescate solicitado!"] = new[] { "Rescue requested!", "Resgate solicitado!", "Secours demandés !", "Soccorso richiesto!" },
             ["Nadie pidió el rescate"] = new[] { "No rescue call", "Ninguém pediu resgate", "Aucun appel aux secours", "Nessuna richiesta di soccorso" },
@@ -245,6 +246,7 @@ namespace ZombieInfectionMod
             ["Actívalo en la sala, antes de empezar"] = new[] { "Enable it in the lobby, before starting", "Ative na sala, antes de começar", "Activez-le au salon, avant de lancer", "Attivala nella sala, prima di iniziare" },
             ["Ronda: {0:0} s"] = new[] { "Round: {0:0} s", "Rodada: {0:0} s", "Manche : {0:0} s", "Turno: {0:0} s" },
             ["En mapa"] = new[] { "On map", "No mapa", "Sur la carte", "In mappa" },
+            ["Creado por {0}"] = new[] { "Made by {0}", "Feito por {0}", "Créé par {0}", "Creato da {0}" },
             ["En la sala"] = new[] { "In lobby", "Na sala", "Au salon", "In sala" },
             ["Menú principal"] = new[] { "Main menu", "Menu principal", "Menu principal", "Menu principale" },
             ["Mapa: {0}"] = new[] { "Map: {0}", "Mapa: {0}", "Carte : {0}", "Mappa: {0}" },
