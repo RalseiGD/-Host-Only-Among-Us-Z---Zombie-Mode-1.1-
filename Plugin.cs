@@ -2447,9 +2447,9 @@ namespace ZombieInfectionMod
         private const float W = 556f;
         private static string notice = "";
         private static float noticeUntil;
-        private static readonly Color Panel = new(0.55f, 0.6f, 0.75f);
-        private static readonly Color Accent = new(1f, 0.7f, 0.25f);
-        private static readonly Color Muted = new(0.72f, 0.75f, 0.82f);
+        private static readonly Color Panel = new(0.48f, 0.51f, 0.45f);    // gris verdoso
+        private static readonly Color Accent = new(0.78f, 0.47f, 0.43f);  // rojo apagado
+        private static readonly Color Muted = new(0.64f, 0.65f, 0.6f);     // gris hueso
 
         private static void Notify(string text)
         {
@@ -2481,6 +2481,7 @@ namespace ZombieInfectionMod
             GUI.Label(new Rect(10, Screen.height - 25, 500, 22),
                 L.T("Zombie Infection v1.1 (mod no oficial, no afiliado a Innersloth)"));
             if (!Visible) return;
+            Theme.Apply();
 
             var oldBackground = GUI.backgroundColor;
             var oldContent = GUI.contentColor;
@@ -2497,7 +2498,7 @@ namespace ZombieInfectionMod
             x = win.x + 12;
             y = body.y + 26;
 
-            bool enabled = GUI.Toggle(new Rect(x, y, 200, 22), Settings.Enabled,
+            bool enabled = Theme.Check(new Rect(x, y, 200, 22), Settings.Enabled,
                 Settings.Enabled ? L.T(" Modo Zombie: ACTIVADO") : L.T(" Modo Zombie: apagado"));
             if (enabled != Settings.Enabled)
             {
@@ -2534,6 +2535,7 @@ namespace ZombieInfectionMod
 
             GUI.backgroundColor = oldBackground;
             GUI.contentColor = oldContent;
+            Theme.Restore();
         }
 
         // Fila de botones con uno resaltado; devuelve el elegido
@@ -2606,7 +2608,7 @@ namespace ZombieInfectionMod
                     if (Session.Active) Session.Stop();
                     else { Session.Stop(); Settings.Enabled = true; Session.Begin(); }
                 }
-                Storm.Forced = GUI.Toggle(new Rect(x, y, W, 22), Storm.Forced, L.T(" Forzar tormenta (Freeplay)"));
+                Storm.Forced = Theme.Check(new Rect(x, y, W, 22), Storm.Forced, L.T(" Forzar tormenta (Freeplay)"));
                 y += 28;
                 string block = Session.DrainBlock();
                 bool before = GUI.enabled;
@@ -2843,8 +2845,8 @@ namespace ZombieInfectionMod
         private static void Pair(BepInEx.Configuration.ConfigEntry<bool> left, string leftLabel,
             BepInEx.Configuration.ConfigEntry<bool> right, string rightLabel)
         {
-            left.Value = GUI.Toggle(new Rect(x, y, W / 2f - 6, 22), left.Value, leftLabel);
-            if (right != null) right.Value = GUI.Toggle(new Rect(x + W / 2f, y, W / 2f - 6, 22), right.Value, rightLabel);
+            left.Value = Theme.Check(new Rect(x, y, W / 2f - 6, 22), left.Value, leftLabel);
+            if (right != null) right.Value = Theme.Check(new Rect(x + W / 2f, y, W / 2f - 6, 22), right.Value, rightLabel);
             y += 28;
         }
 
@@ -2891,9 +2893,9 @@ namespace ZombieInfectionMod
         private static void PlayersTab()
         {
             GUI.Label(new Rect(x, y, 90, 20), L.T("Próximo alfa:"));
-            bool random = GUI.Toggle(new Rect(x + 95, y, 100, 20), !Settings.AlphaByTurns, L.T(" Aleatorio"));
+            bool random = Theme.Check(new Rect(x + 95, y, 100, 20), !Settings.AlphaByTurns, L.T(" Aleatorio"));
             if (random && Settings.AlphaByTurns) Settings.AlphaByTurns = false;
-            bool turns = GUI.Toggle(new Rect(x + 200, y, 100, 20), Settings.AlphaByTurns, L.T(" Por turnos"));
+            bool turns = Theme.Check(new Rect(x + 200, y, 100, 20), Settings.AlphaByTurns, L.T(" Por turnos"));
             if (turns) Settings.AlphaByTurns = true;
             y += 24;
             Text(L.T("\"Alfa\" respeta los zombies configurados. Infectar, Curar y Maldecir: solo Freeplay."), 22);
@@ -2938,7 +2940,7 @@ namespace ZombieInfectionMod
                 }
                 bool marked = Session.IsMarked(p);
                 GUI.enabled = !Session.RoundLocked && (marked || Session.MarkedCount < Session.MaxZombies);
-                if (GUI.Toggle(new Rect(x + 388, y, 88, 22), marked, L.T(" Alfa")) != marked && !Session.ToggleMark(p))
+                if (Theme.Check(new Rect(x + 388, y, 88, 22), marked, L.T(" Alfa")) != marked && !Session.ToggleMark(p))
                     Notify(L.T("Máximo de alfas: {0}", Session.MaxZombies));
                 GUI.enabled = !Session.RoundLocked;
                 y += 24;
@@ -2990,7 +2992,7 @@ namespace ZombieInfectionMod
 
         private static bool Toggle(string label, string help, bool value)
         {
-            bool result = GUI.Toggle(new Rect(x, y, W, 20), value, label);
+            bool result = Theme.Check(new Rect(x, y, W, 20), value, label);
             GUI.contentColor = Muted;
             GUI.Label(new Rect(x + 22, y + 19, W - 22, 22), help);
             GUI.contentColor = Color.white;

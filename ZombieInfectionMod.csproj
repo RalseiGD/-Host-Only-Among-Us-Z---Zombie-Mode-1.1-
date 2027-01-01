@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>ZombieInfectionMod</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <GameDir>D:\SteamLibrary\steamapps\common\Among Us</GameDir>
+    <Core>$(GameDir)\BepInEx\core</Core>
+    <Interop>$(GameDir)\BepInEx\interop</Interop>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx.Core"><HintPath>$(Core)\BepInEx.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP"><HintPath>$(Core)\BepInEx.Unity.IL2CPP.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(Core)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppInterop.Runtime"><HintPath>$(Core)\Il2CppInterop.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(Interop)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Hazel"><HintPath>$(Interop)\Hazel.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2Cppmscorlib"><HintPath>$(Interop)\Il2Cppmscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(Interop)\Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(Interop)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(Interop)\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(Interop)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(Interop)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(Interop)\UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(Interop)\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(Interop)\UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.Physics2DModule"><HintPath>$(Interop)\UnityEngine.Physics2DModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <!-- Recursos propios, dentro de la DLL -->
+  <ItemGroup>
+    <EmbeddedResource Include="Heart_Beat_Loop.wav" LogicalName="heart.wav" />
+    <EmbeddedResource Include="blood.png" LogicalName="blood.png" />
+    <EmbeddedResource Include="Knife.png" LogicalName="knife.png" />
+    <EmbeddedResource Include="LogoPX.png" LogicalName="logo.png" />
+    <EmbeddedResource Include="Rain_Loop.wav" LogicalName="rain.wav" />
+    <EmbeddedResource Include="Thunder.wav" LogicalName="thunder.wav" />
+    <EmbeddedResource Include="Rotor.wav" LogicalName="rotor.wav" Condition="Exists('Rotor.wav')" />
+    <EmbeddedResource Include="They%27re still Among Us.mp3" LogicalName="music.mp3" />
+    <EmbeddedResource Include="Zombie_Bite.mp3" LogicalName="bite.wav" />
+    <EmbeddedResource Include="Zombie_Roar.mp3" LogicalName="roar.mp3" />
+    <EmbeddedResource Include="Zombie_Sounds.wav" LogicalName="zombies.wav" />
+    <EmbeddedResource Include="Walkie-talkie.wav" LogicalName="walkie.wav" />
+    <EmbeddedResource Include="Chasquido.wav" LogicalName="click.wav" />
+    <EmbeddedResource Include="Disparo.wav" LogicalName="shot.wav" />
+  </ItemGroup>
+</Project>
