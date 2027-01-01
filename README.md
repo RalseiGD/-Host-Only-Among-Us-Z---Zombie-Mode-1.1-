@@ -38,12 +38,6 @@ Controls
 Key	Action
 F8 / Insert
 	Open / close the mod menu
-F3
-	Toggle top status HUD
-Q / X
-	Captain knife kill (when enabled)
-
-ControlsExportar a Hojas de cálculo
 
 Disclaimer
 
