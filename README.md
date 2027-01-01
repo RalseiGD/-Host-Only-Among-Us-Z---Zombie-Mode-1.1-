@@ -24,8 +24,8 @@ CONTENTS
 
 Every player starts as a police officer. When the head start ends, one or more
 turn into zombies and infect the others by staying close to them. There are no
-meetings or body reports. Police and zombies compete against the clock, the tasks
-or a special objective, depending on the settings.
+meetings or body reports. Police and zombies compete against the clock, the tasks,
+waiting for the evacuation or curing all the infected players depending on the settings.
 
 
 2. REQUIREMENTS AND INSTALLATION
