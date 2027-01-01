@@ -1,4 +1,4 @@
-AMONG US Z - ZOMBIE MODE (v1.1.1)
+AMONG US Z - ZOMBIE MODE (v1.1.2)
 
 Zombie infection mod for Among Us. Only the host needs to install it.
 Unofficial mod, not affiliated with Innersloth.
